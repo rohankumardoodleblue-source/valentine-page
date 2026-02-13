@@ -1,0 +1,260 @@
+/* Global Styles */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #fce4ec;
+    /* Light pink background */
+    font-family: 'Poppins', sans-serif;
+    overflow-y: v-scroll;
+    /* Allow scrolling if needed now */
+}
+
+/* Upload Button Style */
+.upload-container {
+    margin-bottom: 2rem;
+}
+
+.upload-btn {
+    background-color: #e91e63;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+}
+
+.upload-btn:hover {
+    background-color: #c2185b;
+}
+
+/* Container Card */
+.container {
+    text-align: center;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 90%;
+    width: 400px;
+    transition: transform 0.3s ease;
+}
+
+/* Main GIF Image */
+#main-gif {
+    width: 200px;
+    height: auto;
+    /* Maintain aspect ratio to show full image */
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    display: block;
+    /* Ensure centering works */
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Soft shadow for better look */
+}
+
+/* Question Text */
+h1 {
+    font-family: 'Indie Flower', cursive;
+    color: #d81b60;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+}
+
+/* Buttons Container */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Base Button Styles */
+button {
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    padding: 12px 32px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Yes Button */
+#yes-btn {
+    background-color: #4caf50;
+    /* Green */
+    color: white;
+}
+
+#yes-btn:hover {
+    background-color: #43a047;
+    transform: scale(1.05);
+}
+
+/* No Button */
+#no-btn {
+    background-color: #ef5350;
+    /* Red */
+    color: white;
+}
+
+#no-btn:hover {
+    background-color: #e53935;
+}
+
+/* Animation Classes */
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    button {
+        padding: 10px 24px;
+        font-size: 1rem;
+    }
+}
+
+/* Marry Text */
+.marry-text {
+    font-family: 'Indie Flower', cursive;
+    color: #ad1457;
+    font-size: 1.8rem;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeIn 2s ease-in-out forwards;
+    animation-delay: 1s;
+    /* Show up slightly after load */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Decorative Photos */
+/* Floating Decorative Photos - Polaroid Style */
+.floating-photo {
+    position: fixed;
+    width: 200px;
+    /* Slightly smaller to fit better */
+    height: auto;
+    background: white;
+    padding: 10px 10px 50px 10px;
+    /* Polaroid bottom padding */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    z-index: -1;
+    opacity: 0.95;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center;
+}
+
+.floating-photo:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 10;
+    opacity: 1;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Arrange them nicely around the center */
+.top-left {
+    top: 10%;
+    left: 8%;
+    transform: rotate(-8deg);
+}
+
+.top-right {
+    top: 10%;
+    right: 8%;
+    transform: rotate(8deg);
+}
+
+.bottom-left {
+    bottom: 10%;
+    left: 8%;
+    transform: rotate(5deg);
+}
+
+.bottom-right {
+    bottom: 10%;
+    right: 8%;
+    transform: rotate(-5deg);
+}
+
+.center-float {
+    display: none;
+    /* Removed for cleaner look based on previous request */
+}
+
+/* Adjust for mobile screens */
+@media (max-width: 1200px) {
+    .floating-photo {
+        width: 140px;
+        padding: 6px 6px 30px 6px;
+    }
+
+    .top-left {
+        top: 5%;
+        left: 2%;
+    }
+
+    .top-right {
+        top: 5%;
+        right: 2%;
+    }
+
+    .bottom-left {
+        bottom: 5%;
+        left: 2%;
+    }
+
+    .bottom-right {
+        bottom: 5%;
+        right: 2%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* Hide photos on very small screens to keep focus on the question */
+    .floating-photo {
+        opacity: 0.3;
+        width: 100px;
+    }
+}
